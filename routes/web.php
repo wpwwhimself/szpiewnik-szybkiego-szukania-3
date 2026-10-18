@@ -10,6 +10,7 @@ use App\Http\Controllers\SongController;
 use Wpwwhimself\Shipyard\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Support\Facades\Route;
+use PageviewCounter\Middleware\LogRequest;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,21 +23,21 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::controller(HomeController::class)->group(function(){
+Route::controller(HomeController::class)->middleware(LogRequest::class)->group(function(){
     Route::get("/", "index")->name("home");
 });
 
-Route::controller(SetController::class)->prefix("sets")->group(function(){
+Route::controller(SetController::class)->prefix("sets")->middleware(LogRequest::class)->group(function(){
     Route::get("/", "sets")->name("sets");
     Route::get("/present/{set_id}", "setPresent")->name("set-present");
 });
 
-Route::controller(SongController::class)->prefix("songs")->group(function(){
+Route::controller(SongController::class)->prefix("songs")->middleware(LogRequest::class)->group(function(){
     Route::get("/", "songs")->name("songs");
     Route::get("/present/{title_slug}", "songPresent")->name("song-present");
 });
 
-Route::controller(OrdinariusController::class)->prefix("ordinarium")->group(function(){
+Route::controller(OrdinariusController::class)->prefix("ordinarium")->middleware(LogRequest::class)->group(function(){
     Route::get("/", "ordinarium")->name("ordinarium");
     Route::get("/present/{color}", "ordinariusPresent")->name("ordinarius-present");
     Route::get("/search", "ordinariumSearch")->name("ordinarium-search");
