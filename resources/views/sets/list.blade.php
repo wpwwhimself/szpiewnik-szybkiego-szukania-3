@@ -65,7 +65,8 @@
 
 <x-shipyard::app.h lvl="3" icon="more">Dodatkowe źródła</x-shipyard::app.h>
 <ul>
-    <li><a href="https://musicamsacram.pl/propozycje-spiewow">Musicam Sacram</a></li>
+    <li><a href="https://musicamsacram.pl/propozycje-spiewow/dzien/{{ today()->addDay()->format("Y-m-d") }}">Musicam Sacram – propozycje śpiewów</a></li>
+    <li><a href="https://niezbednik.niedziela.pl/liturgia/{{ today()->addDay()->format("Y-m-d") }}">Niezbędnik katolika – czytania i psalmy</a></li>
 </ul>
 
 @endsection
